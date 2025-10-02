@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:provider/provider.dart';
+import 'package:news_app/repositories/news_repository.dart';
+import 'package:news_app/viewmodels/news_view_model.dart';
 import 'package:news_app/views/home_screen.dart';
 
 void main() async {
@@ -16,10 +19,13 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'News App',
-      home: Scaffold(body: HomeScreen()),
+    return ChangeNotifierProvider(
+      create: (context) => NewsViewModel(NewsRepository()),
+      child: const MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'News App',
+        home: Scaffold(body: HomeScreen()),
+      ),
     );
   }
 }

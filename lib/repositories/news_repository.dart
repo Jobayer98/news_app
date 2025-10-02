@@ -1,7 +1,6 @@
 import 'package:news_app/models/news_model.dart';
 import 'package:news_app/services/api_client.dart';
 
-
 class NewsRepository {
   final ApiClient _apiClient;
 

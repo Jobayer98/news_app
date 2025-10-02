@@ -5,10 +5,7 @@ import 'package:news_app/utils/date_formatter.dart';
 class DetailHeader extends StatelessWidget {
   final Article article;
 
-  const DetailHeader({
-    super.key,
-    required this.article,
-  });
+  const DetailHeader({super.key, required this.article});
 
   @override
   Widget build(BuildContext context) {
@@ -72,10 +69,7 @@ class DetailHeader extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     DateFormatter.formatPublishedDate(article.publishedAt),
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 14,
-                    ),
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
                   ),
                 ],
               ),
@@ -85,5 +79,4 @@ class DetailHeader extends StatelessWidget {
       ),
     );
   }
-
 }

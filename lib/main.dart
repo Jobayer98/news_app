@@ -10,6 +10,7 @@ void main() async {
 
   runApp(const MainApp());
 }
+
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
 
@@ -18,9 +19,7 @@ class MainApp extends StatelessWidget {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'News App',
-      home: Scaffold(
-        body: HomeScreen(),
-      ),
+      home: Scaffold(body: HomeScreen()),
     );
   }
 }

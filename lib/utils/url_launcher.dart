@@ -11,19 +11,20 @@ class UrlLauncher {
           mode: launcher.LaunchMode.externalApplication,
         );
       } else {
-        _showError(context, 'Could not launch URL');
+        if (context.mounted) {
+          _showError(context, 'Could not launch URL');
+        }
       }
     } catch (e) {
-      _showError(context, 'Error opening URL');
+      if (context.mounted) {
+        _showError(context, 'Error opening URL');
+      }
     }
   }
 
   static void _showError(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red,
-      ),
+      SnackBar(content: Text(message), backgroundColor: Colors.red),
     );
   }
 }

@@ -4,14 +4,10 @@ import 'package:news_app/models/news_model.dart';
 import 'package:news_app/viewmodels/news_view_model.dart';
 import 'package:news_app/utils/navigation_helper.dart';
 
-
 class RelatedArticles extends StatelessWidget {
   final NewsViewModel viewModel;
 
-  const RelatedArticles({
-    super.key,
-    required this.viewModel,
-  });
+  const RelatedArticles({super.key, required this.viewModel});
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +18,7 @@ class RelatedArticles extends StatelessWidget {
         children: [
           const Text(
             'Related Articles',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           ListenableBuilder(
@@ -37,23 +30,21 @@ class RelatedArticles extends StatelessWidget {
                   child: Center(child: CircularProgressIndicator()),
                 );
               }
-              
+
               if (viewModel.state == NewsState.error) {
                 return const SizedBox(
                   height: 200,
-                  child: Center(
-                    child: Text('Failed to load related articles'),
-                  ),
+                  child: Center(child: Text('Failed to load related articles')),
                 );
               }
 
               if (viewModel.articles.isEmpty) {
                 return const SizedBox.shrink();
               }
-              
+
               final randomIndex = Random().nextInt(viewModel.articles.length);
               final relatedArticle = viewModel.articles[randomIndex];
-              
+
               return _buildRelatedCard(context, relatedArticle);
             },
           ),
@@ -82,11 +73,13 @@ class RelatedArticles extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: const EdgeInsets.only(top: 16.0, left: 16.0, right: 16.0),
+              padding: const EdgeInsets.only(
+                top: 16.0,
+                left: 16.0,
+                right: 16.0,
+              ),
               child: ClipRRect(
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(24),
-                ),
+                borderRadius: const BorderRadius.all(Radius.circular(24)),
                 child: Container(
                   width: double.infinity,
                   alignment: Alignment.topCenter,
@@ -107,9 +100,7 @@ class RelatedArticles extends StatelessWidget {
                             ),
                           ],
                         )
-                      : const Center(
-                          child: Icon(Icons.image, size: 40),
-                        ),
+                      : const Center(child: Icon(Icons.image, size: 40)),
                 ),
               ),
             ),

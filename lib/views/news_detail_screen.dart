@@ -9,10 +9,7 @@ import 'package:news_app/repositories/news_repository.dart';
 class NewsDetailScreen extends StatefulWidget {
   final Article article;
 
-  const NewsDetailScreen({
-    super.key,
-    required this.article,
-  });
+  const NewsDetailScreen({super.key, required this.article});
 
   @override
   State<NewsDetailScreen> createState() => _NewsDetailScreenState();

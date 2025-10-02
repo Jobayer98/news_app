@@ -32,7 +32,9 @@ class ApiClient {
     return await _retryRequest(() => _makeRequest(queryParameters));
   }
 
-  Future<NewsResponse> _retryRequest(Future<NewsResponse> Function() request) async {
+  Future<NewsResponse> _retryRequest(
+    Future<NewsResponse> Function() request,
+  ) async {
     for (int attempt = 1; attempt <= _maxRetries; attempt++) {
       try {
         return await request();

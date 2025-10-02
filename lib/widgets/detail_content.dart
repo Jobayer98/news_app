@@ -5,10 +5,7 @@ import 'package:news_app/utils/url_launcher.dart';
 class DetailContent extends StatelessWidget {
   final Article article;
 
-  const DetailContent({
-    super.key,
-    required this.article,
-  });
+  const DetailContent({super.key, required this.article});
 
   @override
   Widget build(BuildContext context) {
@@ -19,10 +16,7 @@ class DetailContent extends StatelessWidget {
         children: [
           Text(
             article.source.name,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           if (article.author != null) ...[
             Text(
@@ -56,10 +50,7 @@ class DetailContent extends StatelessWidget {
                 ),
                 child: const Text(
                   'Read more',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
               ),
             ),

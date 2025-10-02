@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/utils/date_formatter.dart';
 import '../models/news_model.dart';
 
 /// A card widget displaying news article information
@@ -149,12 +150,12 @@ class NewsCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
               ],
-              // Expanded(
-              //   child: Text(
-              //     DateFormatter.formatPublishedDate(article.publishedAt),
-              //     style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-              //   ),
-              // ),
+              Expanded(
+                child: Text(
+                  DateFormatter.formatPublishedDate(article.publishedAt),
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+                ),
+              ),
             ],
           ),
         ],

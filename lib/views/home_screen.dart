@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:news_app/models/news_model.dart';
 import 'package:news_app/repositories/news_repository.dart';
 import 'package:news_app/viewmodels/news_view_model.dart';
 import 'package:news_app/widgets/loading_widget.dart';
 import 'package:news_app/widgets/news_card.dart';
+import 'package:news_app/views/news_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -95,10 +97,19 @@ Widget _buildNewsList() {
             padding: const EdgeInsets.only(bottom: 16),
             child: NewsCard(
               article: article,
-              // onTap: () => _navigateToDetail(article),
+              onTap: () => _navigateToDetail(article),
             ),
           );
         },
+      ),
+    );
+  }
+
+  void _navigateToDetail(Article article) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => NewsDetailScreen(article: article),
       ),
     );
   }

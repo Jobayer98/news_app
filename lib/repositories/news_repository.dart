@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:news_app/models/news_model.dart';
 import 'package:news_app/services/api_client.dart';
 
